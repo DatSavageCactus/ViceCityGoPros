@@ -55,6 +55,10 @@ On Windows it downloads Python (14 MB) from nuget.org for that one run, checks i
 
 Delete `scripts\GoPro.luau`, `scripts\lib\gopro_wear.luau`, `scripts\lib\gopro_car.luau`, `mods\stream\addon\bikelife_gopro_*` and the `GoProSetup` folder.
 
+## Known issues, to be fixed later
+
+- The GoPro floats while the wardrobe menu is open. Pick your mount and leave the menu, and it sits right.
+
 ## If something is wrong
 
 - **The setup says it's not the file of GTA VI 1.0.2.1:** your game is another version, or its files were changed.
