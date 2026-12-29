@@ -1,4 +1,4 @@
--- ViceCityGoPros 1.0.1 by DatSavageCactus: an action camera on the rider's helmet or on a car, bought with story money
+-- ViceCityGoPros 1.0.2 by DatSavageCactus: an action camera on the rider's helmet or on a car, bought with story money
 -- (VISE, GTA VI 1.0.2.1, offline story mode)
 -- Copyright (c) 2026 DatSavageCactus. MIT License, see LICENSE.
 --
@@ -8,8 +8,7 @@
 -- It sits on top or on either side: picked in the wardrobe, Accessories > Helmets > GoPros > the camera, which ViceCityHelmets
 -- makes. Picking the one with the check mark takes it off. When the wardrobe can't, the tab has that too. Where exactly it sits
 -- is kept for each kind of helmet, mount and character.
--- With the helmet off there is no camera at all, and a new one comes with the next helmet. Until 1.0.1 it stayed on the head out of
--- sight, but the wardrobe draws what hangs on the character anyway: it floated over his bare head there.
+-- While the helmet is off the camera stays on the head out of sight, so it is back in its place at once.
 -- On a car it needs no helmet: that part is scripts/lib/gopro_car.luau, with three mounts to pick from in the tab.
 -- What you own is kept in the story save, with the money: load an older save and both are as they were.
 -- Needs VISE 1.0.1's scripts/lib/body_prop.luau and vise_helpers.luau, our own lib/gopro_wear.luau and lib/gopro_car.luau, and vise-vfs for our own models. When ours
@@ -80,8 +79,6 @@ local ped: string? = nil
 local helmet: Kind? = nil -- the kind that is worn, nil without one
 local placed = 0 -- ticks since it was put at its spot
 local helmet_since = 1.0
-local BARE_S = 0.2 -- so long without a helmet and the camera goes. Changing helmets takes less.
-local bare = math.huge -- seconds without one
 local since = 1.0
 local worn: string? = nil -- the model it has on
 local changes = 0 -- how often it went from the stand-in back to ours
@@ -720,8 +717,7 @@ vise.on_tick(function(dt: number)
     if cam == nil then
         return
     end
-    bare = if helmet ~= nil then 0 else bare + dt
-    cam:update(dt, mine ~= nil and on and ped ~= nil and bare < BARE_S, ped)
+    cam:update(dt, mine ~= nil and on and ped ~= nil, ped)
     if not cam:is_worn() then
         ready = false
         if cam.stage == "given_up" and not told_stuck then
@@ -757,4 +753,4 @@ for _, p in PLACES do
     end
 end
 
-log("1.0.1 ready" .. if FREE then ", the camera is free" else "")
+log("1.0.2 ready" .. if FREE then ", the camera is free" else "")
