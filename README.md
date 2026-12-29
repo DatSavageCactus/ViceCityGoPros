@@ -2,7 +2,7 @@
 
 **A GoPro for your helmet and your car, for GTA VI on PC.** By DatSavageCactus.
 
-This is version 1.0.0, for offline story mode.
+This is version 1.0.1, for offline story mode.
 
 ## What it does
 
@@ -36,7 +36,7 @@ It has only been played on Linux with VODKA 0.9.2, and the setup hasn't been tri
    - Linux: run `sh setup.sh` in that folder.
 
    If it asks for your GTA VI folder, paste the one with `game_scarlett_master.exe` and `levels.rpf` in it. At the end it says `IT WORKED` or what went wrong. You can run it again any time.
-4. Start the game. `vise.log` should say `GoPro: 1.0.0 ready`.
+4. Start the game. `vise.log` should say `GoPro: 1.0.1 ready`.
 
 ## Why there is a setup
 
@@ -54,10 +54,6 @@ On Windows it downloads Python (14 MB) from nuget.org for that one run, checks i
 ## Removing it
 
 Delete `scripts\GoPro.luau`, `scripts\lib\gopro_wear.luau`, `scripts\lib\gopro_car.luau`, `mods\stream\addon\bikelife_gopro_*` and the `GoProSetup` folder.
-
-## Known issues, to be fixed later
-
-- The GoPro floats while the wardrobe menu is open. Pick your mount and leave the menu, and it sits right.
 
 ## If something is wrong
 
